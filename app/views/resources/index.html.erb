@@ -1,0 +1,23 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Resources" %>
+
+<h1>Resources</h1>
+
+<%= form_with(url: resources_path, method: :get, local: true) do %>
+  <%= text_field_tag :query, params[:query] %>
+  <%= submit_tag "Search" %>
+<% end %>
+
+<div id="resources">
+  <% @resources.each do |resource| %>
+    <%= render resource %>
+    <p>
+      <%= link_to "Show this resource", resource %>
+    </p>
+  <% end %>
+</div>
+
+<% if user_signed_in? %>
+  <%= link_to 'Nuevo Recurso', new_resource_path %>
+<% end %>

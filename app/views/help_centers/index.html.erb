@@ -1,0 +1,21 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Help centers" %>
+
+<h1>Help centers</h1>
+
+<div id="help_centers">
+  <% @help_centers.each do |help_center| %>
+    <%= render help_center %>
+    <p>
+      <%= link_to "Show this help center", help_center %>
+    </p>
+  <% end %>
+</div>
+
+<div id="map" style="height: 500px;"
+     data-controller="map"
+     data-map-markers-value="<%= @help_centers.to_json(only: [:latitude, :longitude, :name, :address]) %>">
+</div>
+
+<%= link_to "New help center", new_help_center_path %>

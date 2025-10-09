@@ -1,0 +1,30 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+  <div class="container-fluid">
+    <%= link_to 'Plataforma Pastoral', root_path, class: 'navbar-brand' %>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        </ul>
+      <ul class="navbar-nav">
+        <% if user_signed_in? %>
+          <li class="nav-item">
+            <%# NOTA: El enlace al perfil de usuario se implementará más adelante %>
+            <%= link_to 'Mi Perfil', '#', class: 'nav-link' %>
+          </li>
+          <li class="nav-item">
+            <%= button_to 'Cerrar Sesión', destroy_user_session_path, method: :delete, class: 'btn btn-outline-danger' %>
+          </li>
+        <% else %>
+          <li class="nav-item">
+            <%= link_to 'Iniciar Sesión', new_user_session_path, class: 'nav-link' %>
+          </li>
+          <li class="nav-item">
+            <%= link_to 'Registrarse', new_user_registration_path, class: 'nav-link' %>
+          </li>
+        <% end %>
+      </ul>
+    </div>
+  </div>
+</nav>

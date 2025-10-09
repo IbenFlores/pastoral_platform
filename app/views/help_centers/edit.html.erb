@@ -1,0 +1,12 @@
+<% content_for :title, "Editing help center" %>
+
+<h1>Editing help center</h1>
+
+<%= render "form", help_center: @help_center %>
+
+<br>
+
+<div>
+  <%= link_to "Show this help center", @help_center %> |
+  <%= link_to "Back to help centers", help_centers_path %>
+</div>

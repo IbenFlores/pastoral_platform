@@ -1,0 +1,43 @@
+<%# app/views/resources/show.html.erb %>
+
+<div class="container mt-4">
+  <%# Muestra los mensajes de notificación (notice) %>
+  <p style="color: green"><%= notice %></p>
+
+  <%# Renderiza el parcial _resource.html.erb para mostrar los detalles básicos %>
+  <%= render @resource %>
+
+  <hr>
+
+  <%# --- SECCIÓN PARA VISUALIZAR EL ARCHIVO ADJUNTO --- %>
+  <%# Primero, verificamos si el recurso realmente tiene un archivo adjunto. %>
+  <% if @resource.file.attached? %>
+    <div class="mt-4">
+      <h4>Archivo Adjunto:</h4>
+
+      <%# Si el archivo es una imagen, la mostramos. %>
+      <% if @resource.file.image? %>
+        <%= image_tag @resource.file, style: "max-width: 100%; height: auto;" %>
+
+      <%# Si el archivo es un video, mostramos un reproductor. %>
+      <% elsif @resource.file.video? %>
+        <%= video_tag url_for(@resource.file), controls: true, style: "max-width: 100%; height: auto;" %>
+
+      <%# Para cualquier otro tipo de archivo (como un PDF), mostramos un enlace. %>
+      <% else %>
+        <p>
+          <%= link_to "Ver / Descargar Archivo", url_for(@resource.file), target: "_blank", class: "btn btn-primary" %>
+          <small class="d-block mt-1">Nombre del archivo: <%= @resource.file.filename %></small>
+        </p>
+      <% end %>
+    </div>
+  <% end %>
+  <%# --- FIN DE LA SECCIÓN DEL ARCHIVO --- %>
+
+  <div class="mt-4">
+    <%= link_to "Editar este recurso", edit_resource_path(@resource), class: "btn btn-secondary" %> |
+    <%= link_to "Volver a los recursos", resources_path, class: "btn btn-light" %>
+
+    <%= button_to "Eliminar este recurso", @resource, method: :delete, class: "btn btn-danger mt-2" %>
+  </div>
+</div>

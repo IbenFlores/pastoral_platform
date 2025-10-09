@@ -1,0 +1,10 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @help_center %>
+
+<div>
+  <%= link_to "Edit this help center", edit_help_center_path(@help_center) %> |
+  <%= link_to "Back to help centers", help_centers_path %>
+
+  <%= button_to "Destroy this help center", @help_center, method: :delete %>
+</div>
